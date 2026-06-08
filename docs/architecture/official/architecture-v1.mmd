@@ -1,0 +1,18 @@
+graph TD
+    Browser["Browser"]
+
+    subgraph Vercel["Vercel"]
+        ReactApp["React + Vite + Tailwind"]
+    end
+
+    subgraph Railway["Railway"]
+        FastAPI["FastAPI + CORS"]
+        Routes["Players & Health Routes"]
+        ORM["SQLAlchemy Async ORM"]
+        FastAPI -->|"dispatches by path prefix"| Routes
+        Routes -->|"async session via Depends"| ORM
+    end
+
+    Browser -->|"loads SPA"| ReactApp
+    ReactApp -->|"GET /api/* over HTTPS"| FastAPI
+    ORM -->|"asyncpg driver"| DB[("Neon PostgreSQL")]
